@@ -1,0 +1,16 @@
+{
+  "name": "minimal-browser",
+  "version": "1.0.0",
+  "description": "Minimal — Arc-inspired Chromium browser",
+  "main": "main.js",
+  "scripts": { "start": "electron .", "dist:win": "electron-builder --win portable" },
+  "devDependencies": { "electron": "35.7.5", "electron-builder": "26.0.12" },
+  "build": {
+    "appId": "app.minimal.browser",
+    "productName": "Minimal",
+    "asar": true,
+    "directories": { "output": "dist" },
+    "files": ["main.js", "preload.js", "index.html", "renderer.js", "styles.css", "package.json"],
+    "win": { "target": [{ "target": "portable", "arch": ["x64"] }], "artifactName": "Minimal-${version}-Windows-x64.${ext}" }
+  }
+}
